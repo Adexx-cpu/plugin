@@ -47,7 +47,7 @@ public final class StaffPlugin extends JavaPlugin implements Listener {
     private final Map<UUID, PermissionAttachment> attachments = new HashMap<>();
 
     @Override
-    public void onEnable() {
+    public void onEnable() {new Perks(this);
         saveDefaultConfig();
         new Moderation(this);
         new Logs(this);
