@@ -1,0 +1,33 @@
+name: StaffPlugin
+version: '1.0'
+main: me.smp.staff.StaffPlugin
+api-version: '1.21'
+
+commands:
+  rank:
+    description: Manage staff ranks
+    usage: "/rank set <player> <rank> | /rank remove <player> | /rank list"
+  mute:
+    usage: "/mute <player> [10m|2h|1d] [reason]"
+  unmute:
+    usage: "/unmute <player>"
+  warn:
+    usage: "/warn <player> <reason>"
+  warnings:
+    usage: "/warnings <player>"
+  logs:
+    usage: "/logs [page] [search]"
+  checkban:
+    usage: "/checkban <player>"
+  checkmute:
+    usage: "/checkmute <player>"
+  ec:
+    usage: "/ec"
+  anvil:
+    usage: "/anvil"
+  craft:
+    usage: "/craft"
+  grindstone:
+    usage: "/grindstone"
+  enchant:
+    usage: "/enchant"
