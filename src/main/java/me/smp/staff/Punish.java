@@ -25,17 +25,32 @@ final class Punish implements CommandExecutor {
         this.plugin = plugin;
         plugin.getCommand("kick").setExecutor(this);
         plugin.getCommand("tempban").setExecutor(this);
+        plugin.getCommand("ban").setExecutor(this);
+        plugin.getCommand("unban").setExecutor(this);
     }
 
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
-        if (!sender.hasPermission("staff.mod")) return say(sender, "You can't do that.");
-        boolean ban = command.getName().equals("tempban");
+        String name = command.getName();
+        boolean adminOnly = name.equals("ban") || name.equals("unban");
+        if (!sender.hasPermission(adminOnly ? "staff.admin" : "staff.mod")) {
+            return say(sender, "You can't do that.");
+        }
+        boolean ban = name.equals("tempban");
         if (args.length < (ban ? 2 : 1)) return false;
 
         OfflinePlayer target = Bukkit.getPlayerExact(args[0]);
         if (target == null) target = Bukkit.getOfflinePlayerIfCached(args[0]);
         if (target == null) return say(sender, "That player has never joined.");
+
+        if (name.equals("unban")) {
+            BanList<PlayerProfile> list = Bukkit.getBanList(BanList.Type.PROFILE);
+            if (list.getBanEntry(target.getPlayerProfile()) == null) {
+                return say(sender, "They aren't banned.");
+            }
+            list.pardon(target.getPlayerProfile());
+            return say(sender, "Unbanned " + args[0]);
+        }
 
         // Staff can only punish people below their own rank
         if (sender instanceof Player player && level(player.getUniqueId()) <= level(target.getUniqueId())) {
@@ -47,6 +62,14 @@ final class Punish implements CommandExecutor {
                 ? String.join(" ", Arrays.copyOfRange(args, reasonStart, args.length))
                 : "No reason given";
         Player online = target.getPlayer();
+
+        if (name.equals("ban")) {
+            BanList<PlayerProfile> list = Bukkit.getBanList(BanList.Type.PROFILE);
+            // No expiry date means permanent
+            list.addBan(target.getPlayerProfile(), reason, (Date) null, sender.getName());
+            if (online != null) online.kick(Component.text("You were permanently banned: " + reason));
+            return say(sender, "Permanently banned " + args[0]);
+        }
 
         if (!ban) {
             if (online == null) return say(sender, "They aren't online.");
