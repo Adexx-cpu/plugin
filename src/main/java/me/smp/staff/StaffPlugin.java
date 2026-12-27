@@ -27,7 +27,7 @@ public final class StaffPlugin extends JavaPlugin implements Listener {
     // Order matters: each rank inherits everything before it
     enum Rank {
         HELPER("HELPER", NamedTextColor.AQUA),
-        MOD("Mod", NamedTextColor.BLUE),
+        MOD("Mod", NamedTextColor.GREEN),
         ADMIN("Admin", NamedTextColor.RED),
         COOWNER("Co Owner", NamedTextColor.GOLD),
         OWNER("Owner", NamedTextColor.DARK_RED);
@@ -53,7 +53,7 @@ public final class StaffPlugin extends JavaPlugin implements Listener {
         new Moderation(this);
         new Logs(this);
         new Perks(this);
-        getServer().getPluginManager().registerEvents(this, this);
+        getServer().getPluginManager().registerEvents(this, this);new StaffMode(this);
         Bukkit.getOnlinePlayers().forEach(this::apply);
     }
 
