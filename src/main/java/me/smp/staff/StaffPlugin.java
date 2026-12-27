@@ -53,7 +53,7 @@ public final class StaffPlugin extends JavaPlugin implements Listener {
         new Moderation(this);
         new Logs(this);
         new Perks(this);
-        getServer().getPluginManager().registerEvents(this, this);new StaffMode(this);
+        getServer().getPluginManager().registerEvents(this, this);new StaffMode(this);new Punish(this);
         Bukkit.getOnlinePlayers().forEach(this::apply);
     }
 
