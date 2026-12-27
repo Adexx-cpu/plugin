@@ -31,3 +31,9 @@ commands:
     usage: "/grindstone"
   enchant:
     usage: "/enchant"
+  staffmode:
+    usage: "/staffmode"
+  kick:
+    usage: "/kick <player> [reason]"
+  tempban:
+    usage: "/tempban <player> <time> [reason]"
