@@ -3,6 +3,7 @@ package me.smp.staff;
 import io.papermc.paper.event.player.AsyncChatEvent;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
+import net.kyori.adventure.text.minimessage.MiniMessage;
 import org.bukkit.Bukkit;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.command.Command;
@@ -27,8 +28,8 @@ public final class StaffPlugin extends JavaPlugin implements Listener {
     // Order matters: each rank inherits everything before it
     enum Rank {
         HELPER("HELPER", NamedTextColor.AQUA),
-        MOD("Mod", NamedTextColor.GREEN),
-        ADMIN("Admin", NamedTextColor.RED),
+        MOD("MOD", NamedTextColor.GREEN),
+        ADMIN("ADMIN", NamedTextColor.RED),
         COOWNER("Co Owner", NamedTextColor.GOLD),
         OWNER("Owner", NamedTextColor.DARK_RED);
 
@@ -41,6 +42,10 @@ public final class StaffPlugin extends JavaPlugin implements Listener {
         }
 
         Component prefix() {
+            if (this == ADMIN) {
+                return MiniMessage.miniMessage()
+                        .deserialize("<gradient:#AA00FF:#00FFFF>[ADMIN]</gradient> ");
+            }
             return Component.text("[" + label + "] ", color);
         }
     }
@@ -53,7 +58,10 @@ public final class StaffPlugin extends JavaPlugin implements Listener {
         new Moderation(this);
         new Logs(this);
         new Perks(this);
-        getServer().getPluginManager().registerEvents(this, this);new StaffMode(this);new Punish(this);
+        new StaffMode(this);
+        new Punish(this);
+        new Admin(this);
+        getServer().getPluginManager().registerEvents(this, this);
         Bukkit.getOnlinePlayers().forEach(this::apply);
     }
 
