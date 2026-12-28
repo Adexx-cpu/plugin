@@ -42,14 +42,19 @@ public final class StaffPlugin extends JavaPlugin implements Listener {
             this.color = color;
         }
 
+        // Empty parent stops the rank colour spreading to the name and message
         Component prefix() {
+            return Component.empty().append(tag());
+        }
+
+        private Component tag() {
             if (this == ADMIN) {
                 return MiniMessage.miniMessage()
                         .deserialize("<gradient:#AA00FF:#00FFFF>[ADMIN]</gradient> ");
             }
             if (this == DEVELOPER) {
                 return MiniMessage.miniMessage()
-                        .deserialize("<gradient:#FF8800:#FFFF00>[DEV]</gradient> ");
+                        .deserialize("<gradient:#AA0000:#8F00FF:#FF5555>[DEV]</gradient> ");
             }
             if (this == COOWNER) {
                 return MiniMessage.miniMessage()
