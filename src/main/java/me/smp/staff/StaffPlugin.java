@@ -83,6 +83,15 @@ public final class StaffPlugin extends JavaPlugin implements Listener {
         new Restart(this);
         getServer().getPluginManager().registerEvents(this, this);
         Bukkit.getOnlinePlayers().forEach(this::apply);
+        // Re-apply tags in case another plugin overwrites them
+        Bukkit.getScheduler().runTaskTimer(this, () -> {
+            for (Player p : Bukkit.getOnlinePlayers()) {
+                Rank rank = rankOf(p.getUniqueId());
+                if (rank == null) continue;
+                p.playerListName(rank.prefix().append(Component.text(p.getName())));
+                nametag(p, rank);
+            }
+        }, 20L, 40L);
     }
 
     @Override
