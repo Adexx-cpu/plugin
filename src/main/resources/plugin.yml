@@ -1,79 +1,57 @@
-package me.smp.staff;
+name: StaffPlugin
+version: '1.0'
+main: me.smp.staff.StaffPlugin
+api-version: '1.21'
 
-import io.papermc.paper.event.player.AsyncChatEvent;
-import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.format.NamedTextColor;
-import net.kyori.adventure.text.minimessage.MiniMessage;
-import org.bukkit.Bukkit;
-import org.bukkit.OfflinePlayer;
-import org.bukkit.command.Command;
-import org.bukkit.command.CommandSender;
-import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.Listener;
-import org.bukkit.event.player.PlayerJoinEvent;
-import org.bukkit.event.player.PlayerQuitEvent;
-import org.bukkit.permissions.PermissionAttachment;
-import org.bukkit.plugin.java.JavaPlugin;
-import org.bukkit.scoreboard.Scoreboard;
-import org.bukkit.scoreboard.Team;
-
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.UUID;
-
-public final class StaffPlugin extends JavaPlugin implements Listener {
-
-    // Order matters: each rank inherits everything before it
-    enum Rank {
-        HELPER("HELPER", NamedTextColor.AQUA),
-        MOD("MOD", NamedTextColor.GREEN),
-        ADMIN("ADMIN", NamedTextColor.RED),
-        COOWNER("CO-OWNER", NamedTextColor.GOLD),
-        OWNER("Owner", NamedTextColor.DARK_RED);
-
-        final String label;
-        final NamedTextColor color;
-
-        Rank(String label, NamedTextColor color) {
-            this.label = label;
-            this.color = color;
-        }
-
-        Component prefix() {
-            if (this == ADMIN) {
-                return MiniMessage.miniMessage()
-                        .deserialize("<gradient:#AA00FF:#00FFFF>[ADMIN]</gradient> ");
-            }
-            if (this == COOWNER) {
-                return MiniMessage.miniMessage()
-                        .deserialize("<gradient:#0000AA:#8F00FF>[CO-OWNER]</gradient> ");
-            }
-            return Component.text("[" + label + "] ", color);
-        }
-    }
-
-    private final Map<UUID, PermissionAttachment> attachments = new HashMap<>();
-
-    @Override
-    public void onEnable() {
-        saveDefaultConfig();
-        new Moderation(this);
-        new Logs(this);
-        new Perks(this);
-        new StaffMode(this);
-        new Punish(this);
-        new Admin(this);
-        getServer().getPluginManager().registerEvents(this, this);
-        Bukkit.getOnlinePlayers().forEach(this::apply);
-    }
-
-    @Override
-    public void onDisable() {
-        Bukkit.getOnlinePlayers().forEach(this::clear);
-    }
-
-    Rank rankOf(UUID id) {
-        String name = getConfig().getString("ranks." + id);
-        if
+commands:
+  rank:
+    description: Manage staff ranks
+    usage: "/rank set <player> <rank> | /rank remove <player> | /rank list"
+  mute:
+    usage: "/mute <player> [10m|2h|1d] [reason]"
+  unmute:
+    usage: "/unmute <player>"
+  warn:
+    usage: "/warn <player> <reason>"
+  warnings:
+    usage: "/warnings <player>"
+  logs:
+    usage: "/logs [page] [search]"
+  checkban:
+    usage: "/checkban <player>"
+  checkmute:
+    usage: "/checkmute <player>"
+  ec:
+    usage: "/ec"
+  anvil:
+    usage: "/anvil"
+  craft:
+    usage: "/craft"
+  grindstone:
+    usage: "/grindstone"
+  enchant:
+    usage: "/enchant"
+  staffmode:
+    usage: "/staffmode"
+  kick:
+    usage: "/kick <player> [reason]"
+  tempban:
+    usage: "/tempban <player> <time> [reason]"
+  invsee:
+    usage: "/invsee <player>"
+  ecsee:
+    usage: "/ecsee <player>"
+  ban:
+    usage: "/ban <player> [reason]"
+  unban:
+    usage: "/unban <player>"
+  console:
+    usage: "/console [command]"
+  gmc:
+    usage: "/gmc"
+  gms:
+    usage: "/gms"
+  reloadstaff:
+    usage: "/reloadstaff"
+  restart:
+    usage: "/restart [reason]"
