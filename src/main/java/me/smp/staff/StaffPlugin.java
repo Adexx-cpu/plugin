@@ -30,6 +30,7 @@ public final class StaffPlugin extends JavaPlugin implements Listener {
         HELPER("HELPER", NamedTextColor.AQUA),
         MOD("MOD", NamedTextColor.GREEN),
         ADMIN("ADMIN", NamedTextColor.RED),
+        DEVELOPER("DEV", NamedTextColor.GOLD),
         COOWNER("CO-OWNER", NamedTextColor.GOLD),
         OWNER("Owner", NamedTextColor.DARK_RED);
 
@@ -45,6 +46,10 @@ public final class StaffPlugin extends JavaPlugin implements Listener {
             if (this == ADMIN) {
                 return MiniMessage.miniMessage()
                         .deserialize("<gradient:#AA00FF:#00FFFF>[ADMIN]</gradient> ");
+            }
+            if (this == DEVELOPER) {
+                return MiniMessage.miniMessage()
+                        .deserialize("<gradient:#FF8800:#FFFF00>[DEV]</gradient> ");
             }
             if (this == COOWNER) {
                 return MiniMessage.miniMessage()
@@ -65,6 +70,7 @@ public final class StaffPlugin extends JavaPlugin implements Listener {
         new StaffMode(this);
         new Punish(this);
         new Admin(this);
+        new Developer(this);
         getServer().getPluginManager().registerEvents(this, this);
         Bukkit.getOnlinePlayers().forEach(this::apply);
     }
@@ -89,7 +95,7 @@ public final class StaffPlugin extends JavaPlugin implements Listener {
         if (old != null) player.removeAttachment(old);
     }
 
-    private void apply(Player player) {
+    void apply(Player player) {
         clear(player);
         Rank rank = rankOf(player.getUniqueId());
         Component name = Component.text(player.getName());
@@ -100,6 +106,10 @@ public final class StaffPlugin extends JavaPlugin implements Listener {
                 if (r.ordinal() <= rank.ordinal()) {
                     attachment.setPermission("staff." + r.name().toLowerCase(), true);
                 }
+            }
+            // Developers and up can use WorldEdit outside staff mode
+            if (rank.ordinal() >= Rank.DEVELOPER.ordinal()) {
+                attachment.setPermission("worldedit.*", true);
             }
             attachments.put(player.getUniqueId(), attachment);
             name = rank.prefix().append(name);
@@ -186,7 +196,7 @@ public final class StaffPlugin extends JavaPlugin implements Listener {
             try {
                 newRank = Rank.valueOf(args[2].toUpperCase());
             } catch (IllegalArgumentException e) {
-                return error(sender, "Ranks: helper, mod, admin, coowner, owner");
+                return error(sender, "Ranks: helper, mod, admin, developer, coowner, owner");
             }
         }
 
@@ -214,7 +224,7 @@ public final class StaffPlugin extends JavaPlugin implements Listener {
                     .filter(s -> s.startsWith(args[0].toLowerCase())).toList();
         }
         if (args.length == 3 && args[0].equalsIgnoreCase("set")) {
-            return List.of("helper", "mod", "admin", "coowner", "owner").stream()
+            return List.of("helper", "mod", "admin", "developer", "coowner", "owner").stream()
                     .filter(s -> s.startsWith(args[2].toLowerCase())).toList();
         }
         return args.length == 2 ? null : List.of();
