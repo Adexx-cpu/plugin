@@ -30,7 +30,7 @@ public final class StaffPlugin extends JavaPlugin implements Listener {
         HELPER("HELPER", NamedTextColor.AQUA),
         MOD("MOD", NamedTextColor.GREEN),
         ADMIN("ADMIN", NamedTextColor.RED),
-        COOWNER("Co Owner", NamedTextColor.GOLD),
+        COOWNER("CO-OWNER", NamedTextColor.GOLD),
         OWNER("Owner", NamedTextColor.DARK_RED);
 
         final String label;
@@ -45,6 +45,10 @@ public final class StaffPlugin extends JavaPlugin implements Listener {
             if (this == ADMIN) {
                 return MiniMessage.miniMessage()
                         .deserialize("<gradient:#AA00FF:#00FFFF>[ADMIN]</gradient> ");
+            }
+            if (this == COOWNER) {
+                return MiniMessage.miniMessage()
+                        .deserialize("<gradient:#0000AA:#8F00FF>[CO-OWNER]</gradient> ");
             }
             return Component.text("[" + label + "] ", color);
         }
