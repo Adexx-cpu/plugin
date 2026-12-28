@@ -32,7 +32,7 @@ public final class StaffPlugin extends JavaPlugin implements Listener {
         ADMIN("ADMIN", NamedTextColor.RED),
         DEVELOPER("DEV", NamedTextColor.GOLD),
         COOWNER("CO-OWNER", NamedTextColor.GOLD),
-        OWNER("Owner", NamedTextColor.DARK_RED);
+        OWNER("OWNER", NamedTextColor.DARK_RED);
 
         final String label;
         final NamedTextColor color;
@@ -56,6 +56,10 @@ public final class StaffPlugin extends JavaPlugin implements Listener {
                 return MiniMessage.miniMessage()
                         .deserialize("<gradient:#AA0000:#8F00FF:#FF5555>[DEV]</gradient> ");
             }
+            if (this == OWNER) {
+                return MiniMessage.miniMessage()
+                        .deserialize("<gradient:#FFAA00:#FFFF55>[OWNER]</gradient> ");
+            }
             if (this == COOWNER) {
                 return MiniMessage.miniMessage()
                         .deserialize("<gradient:#0000AA:#8F00FF>[CO-OWNER]</gradient> ");
@@ -76,6 +80,7 @@ public final class StaffPlugin extends JavaPlugin implements Listener {
         new Punish(this);
         new Admin(this);
         new Developer(this);
+        new Restart(this);
         getServer().getPluginManager().registerEvents(this, this);
         Bukkit.getOnlinePlayers().forEach(this::apply);
     }
