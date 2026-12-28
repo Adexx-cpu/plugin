@@ -37,3 +37,11 @@ commands:
     usage: "/kick <player> [reason]"
   tempban:
     usage: "/tempban <player> <time> [reason]"
+  invsee:
+    usage: "/invsee <player>"
+  ecsee:
+    usage: "/ecsee <player>"
+  ban:
+    usage: "/ban <player> [reason]"
+  unban:
+    usage: "/unban <player>"
